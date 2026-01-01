@@ -42,7 +42,7 @@ type FormValues = z.infer<typeof formSchema>;
 const CompanionForm = () => {
   const [pending, startTransition] = useTransition();
 
-  const form = useForm<FormValues>({
+  const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
@@ -53,6 +53,7 @@ const CompanionForm = () => {
       duration: 15,
     },
   });
+
 
   const onSubmit = (values: FormValues) => {
     startTransition(async () => {
